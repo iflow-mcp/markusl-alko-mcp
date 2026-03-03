@@ -1,3 +1,4 @@
+import { getMockFirestoreService } from './mock-firestore.js';
 import { Firestore, Timestamp, WriteBatch } from '@google-cloud/firestore';
 import { config } from '../config.js';
 import { logger } from '../utils/logger.js';
@@ -497,8 +498,10 @@ export class FirestoreService {
 
 // Singleton instance
 let firestoreService: FirestoreService | null = null;
-
-export function getFirestoreService(): FirestoreService {
+export function getFirestoreService(): any {
+  if (process.env.USE_MOCK_FIRESTORE === 'true') {
+    return getMockFirestoreService();
+  }
   if (!firestoreService) {
     firestoreService = new FirestoreService();
   }

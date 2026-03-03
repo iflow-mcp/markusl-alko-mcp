@@ -274,6 +274,11 @@ function loadSeedData(): SeedData | null {
  * Call this at the start of any tool that queries data.
  */
 export async function ensureData(): Promise<void> {
+  // Skip data loading in mock mode
+  if (process.env.USE_MOCK_FIRESTORE === 'true') {
+    return;
+  }
+
   // Fast path: already checked this session
   if (seedDataChecked) {
     return;

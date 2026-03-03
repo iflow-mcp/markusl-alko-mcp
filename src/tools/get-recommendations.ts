@@ -256,11 +256,11 @@ export async function getRecommendations(input: GetRecommendationsInput): Promis
   // Filter by types if multiple
   let products = result.products;
   if (types.length > 1) {
-    products = products.filter((p) => types.includes(p.type));
+    products = result.products.filter((p: Product) => types.includes(p.type));
   }
 
   // Score and rank products (simple scoring)
-  const scored = products.map((product) => {
+  const scored = products.map((product: Product) => {
     let score = 0;
 
     // Prefer products with descriptions
@@ -280,8 +280,8 @@ export async function getRecommendations(input: GetRecommendationsInput): Promis
   });
 
   // Sort by score and take top N
-  scored.sort((a, b) => b.score - a.score);
-  const recommendations = scored.slice(0, input.limit).map((s) => s.product);
+  scored.sort((a: any, b: any) => b.score - a.score);
+  const recommendations = scored.slice(0, input.limit).map((s: any) => s.product);
 
   // Build reasoning
   const reasoningParts: string[] = [];

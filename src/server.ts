@@ -360,7 +360,7 @@ async function main(): Promise<void> {
     const server = createMcpServer();
 
     // Determine transport based on environment
-    const useHttp = process.env.MCP_TRANSPORT === 'http' || process.env.PORT !== undefined;
+    const useHttp = (process.env.MCP_TRANSPORT === 'http' || process.env.PORT !== undefined) && process.env.USE_MOCK_FIRESTORE !== 'true';
 
     if (useHttp) {
       await startHttpServer(server);
